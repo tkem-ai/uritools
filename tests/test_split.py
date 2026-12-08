@@ -441,6 +441,10 @@ class SplitTest(unittest.TestCase):
                     querydict,
                     "Error parsing query dict for %r" % query,
                 )
+        self.assertEqual(urisplit("foo").getquery(default="bar"), "bar")
+        self.assertEqual(urisplit("foo?").getquery(default="bar"), "")
+        self.assertEqual(urisplit(b"foo").getquery(default="bar"), "bar")
+        self.assertEqual(urisplit(b"foo?").getquery(default="bar"), "")
 
     def test_getquerysep(self):
         cases = [
@@ -474,6 +478,24 @@ class SplitTest(unittest.TestCase):
             for parts in (urisplit("?a=b"), urisplit(b"?a=b")):
                 for method in (parts.getquerylist, parts.getquerydict):
                     self.check_error(TypeError, "Invalid separator type", method, sep)
+
+    def test_getfragment(self):
+        self.assertEqual(urisplit("foo").getfragment(default="bar"), "bar")
+        self.assertEqual(urisplit("foo#").getfragment(default="bar"), "")
+        self.assertEqual(urisplit(b"foo").getfragment(default="bar"), "bar")
+        self.assertEqual(urisplit(b"foo#").getfragment(default="bar"), "")
+
+    def test_transform(self):
+        cases = [
+            ("../g?y#s", {}, "http://a/b/g?y#s"),
+            ("http:g", {}, "http://a/b/c/g"),
+            ("http:g", {"strict": True}, "http:g"),
+        ]
+        for ref, kwargs, uri in cases:
+            parts = urisplit("http://a/b/c/d;p?q").transform(ref, **kwargs)
+            self.assertEqual(parts, urisplit(uri))
+            parts = urisplit(b"http://a/b/c/d;p?q").transform(ref.encode(), **kwargs)
+            self.assertEqual(parts, urisplit(uri.encode()))
 
     def test_ipv4_literal(self):
         cases = [
