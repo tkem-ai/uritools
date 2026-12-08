@@ -789,6 +789,9 @@ def _querylist(items, sep, encoding):
     for key, value in items:
         name = uriencode(key, namesafe, encoding)
         if value is None:
+            # getquerylist() skips an empty term
+            if not name:
+                raise ValueError("Invalid query name without value")
             append(name)
         elif isinstance(value, (bytes, str)):
             append(name + b"=" + uriencode(value, safe, encoding))
