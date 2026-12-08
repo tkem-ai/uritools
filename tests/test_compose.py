@@ -46,6 +46,8 @@ class ComposeTest(unittest.TestCase):
             ("foo+bar:", b"foo+bar"),
             ("foo+bar:", "FOO+BAR"),
             ("foo+bar:", b"FOO+BAR"),
+            ("a1+b.c-d:", "a1+b.c-d"),
+            ("a1+b.c-d:", b"a1+b.c-d"),
         ]
         for uri, scheme in cases:
             self.check(uri, scheme=scheme)
@@ -94,6 +96,8 @@ class ComposeTest(unittest.TestCase):
             ("//user@[::1]:42", b"user@[::1]:42"),
             ("//user:c2VjcmV0@example.com", "user:c2VjcmV0@example.com"),
             ("//user:c2VjcmV0@example.com", b"user:c2VjcmV0@example.com"),
+            ("//a!$&'()*+,;=b@c!$&'()*+,;=d", "a!$&'()*+,;=b@c!$&'()*+,;=d"),
+            ("//a!$&'()*+,;=b@c!$&'()*+,;=d", b"a!$&'()*+,;=b@c!$&'()*+,;=d"),
             ("//foo%0Abar", "foo\nbar"),
             ("//foo%0Abar", b"foo\nbar"),
             ("//a%0Ab@example.com", "a\nb@example.com"),
@@ -150,6 +154,8 @@ class ComposeTest(unittest.TestCase):
             ("//user@[::1]:42", [b"user", b"[::1]", 42]),
             ("//user@[::1]:42", ["user", IPv6Address("::1"), 42]),
             ("//user@[::1]:42", [b"user", IPv6Address("::1"), 42]),
+            ("//%5B%3A%3A1", [None, "[::1", None]),
+            ("//%5B%3A%3A1", [None, b"[::1", None]),
         ]
         for uri, authority in cases:
             self.check(uri, authority=authority)
@@ -301,6 +307,12 @@ class ComposeTest(unittest.TestCase):
             ("./this:that", b"this:that"),
             ("./this:that/", "this:that/"),
             ("./this:that/", b"this:that/"),
+            ("foo/this:that", "foo/this:that"),
+            ("foo/this:that", b"foo/this:that"),
+            ("foo@bar", "foo@bar"),
+            ("foo@bar", b"foo@bar"),
+            ("!$&'()*+,;=", "!$&'()*+,;="),
+            ("!$&'()*+,;=", b"!$&'()*+,;="),
         ]
         for uri, path in cases:
             self.check(uri, path=path)
@@ -376,6 +388,10 @@ class ComposeTest(unittest.TestCase):
             ("?name=a@b@c", {b"name": b"a@b@c"}),
             ("?name=a;b;c", {"name": "a;b;c"}),
             ("?name=a;b;c", {b"name": b"a;b;c"}),
+            ("?!$&'()*+,;=", "!$&'()*+,;="),
+            ("?!$&'()*+,;=", b"!$&'()*+,;="),
+            ("?!$'()*+,;:@/?=!$'()*+,;:@/?", [("!$'()*+,;:@/?", "!$'()*+,;:@/?")]),
+            ("?!$'()*+,;:@/?=!$'()*+,;:@/?", [(b"!$'()*+,;:@/?", b"!$'()*+,;:@/?")]),
             ("?name=a%23b%23c", {"name": "a#b#c"}),
             ("?name=a%23b%23c", {b"name": b"a#b#c"}),
             ("?name=a%26b%26c", {"name": "a&b&c"}),
@@ -466,6 +482,8 @@ class ComposeTest(unittest.TestCase):
             ("#foo%20bar", b"foo bar"),
             ("#a/b?c:d@e", "a/b?c:d@e"),
             ("#a/b?c:d@e", b"a/b?c:d@e"),
+            ("#!$&'()*+,;=", "!$&'()*+,;="),
+            ("#!$&'()*+,;=", b"!$&'()*+,;="),
             ("#a%23b", "a#b"),
             ("#a%23b", b"a#b"),
             ("#%C3%A4", "\xe4"),
