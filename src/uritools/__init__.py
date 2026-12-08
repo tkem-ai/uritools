@@ -780,6 +780,8 @@ def _querylist(items, sep, encoding):
         raise TypeError("Invalid separator type")
     elif len(sep) != 1:
         raise ValueError("Invalid separator length")
+    elif sep not in _SAFE_QUERY_NAME:  # '=' not allowed as separator
+        raise ValueError("Invalid separator character")
     terms = []
     append = terms.append
     safe = _SAFE_QUERY.replace(sep, "")
@@ -787,7 +789,7 @@ def _querylist(items, sep, encoding):
     for key, value in items:
         name = uriencode(key, namesafe, encoding)
         if value is None:
-            append(name)
+            append(name or b"=")
         elif isinstance(value, (bytes, str)):
             append(name + b"=" + uriencode(value, safe, encoding))
         else:
