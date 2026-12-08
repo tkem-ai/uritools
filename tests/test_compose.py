@@ -341,6 +341,8 @@ class ComposeTest(unittest.TestCase):
             ("?name", [(b"name", None)]),
             ("?name", {"name": None}),
             ("?name", {b"name": None}),
+            ("?=", [("", "")]),
+            ("?=", [(b"", b"")]),
             ("?name=foo", "name=foo"),
             ("?name=foo", b"name=foo"),
             ("?name=foo", [("name", "foo")]),
@@ -397,6 +399,12 @@ class ComposeTest(unittest.TestCase):
         # invalid query item
         with self.assertRaises(TypeError):
             uricompose(query=[1])  # type: ignore
+        # empty name without value
+        for query in ([("", None)], [(b"", None)], {"": None}, {b"": None}):
+            with self.assertRaisesRegex(
+                ValueError, "Invalid query name without value", msg="query=%r" % query
+            ):
+                uricompose(query=query)
 
     def test_query_sep(self):
         cases = [
