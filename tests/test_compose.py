@@ -411,6 +411,31 @@ class ComposeTest(unittest.TestCase):
         ]
         for sep, uri, query in cases:
             self.check(uri, query=query, querysep=sep)
+        # RFC 3986 3.4: reserved characters of a query, except "="
+        for sep in "!$&'()*+,;:@/?":
+            esc = "%%%02X" % ord(sep)
+            uri = "?a" + esc + "=b" + esc + sep + "c=d"
+            query = [("a" + sep, "b" + sep), ("c", "d")]
+            self.check(uri, query=query, querysep=sep)
+            self.check(uri, query=dict(query), querysep=sep)
+            query = [(name.encode(), value.encode()) for name, value in query]
+            self.check(uri, query=query, querysep=sep)
+            self.check(uri, query=dict(query), querysep=sep)
+        # invalid separator character
+        for sep in ("=", "#", "%", "a", "Z", "0", "-", ".", "_", "~", "[", "]"):
+            with self.assertRaisesRegex(
+                ValueError, "Invalid separator character", msg="querysep=%r" % sep
+            ):
+                uricompose(query=[("x", "foo")], querysep=sep)
+            with self.assertRaisesRegex(
+                ValueError, "Invalid separator character", msg="querysep=%r" % sep
+            ):
+                uricompose(query={"x": "foo"}, querysep=sep)
+        for sep in (" ", '"', "<", ">", "\\", "^", "`", "{", "|", "}", "\xe9"):
+            with self.assertRaisesRegex(
+                ValueError, "Invalid separator character", msg="querysep=%r" % sep
+            ):
+                uricompose(query=[("x", "foo")], querysep=sep)
         # invalid separator length
         for sep in ("", "&&", ";=", "&amp;"):
             with self.assertRaisesRegex(
