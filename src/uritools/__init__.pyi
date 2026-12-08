@@ -31,28 +31,28 @@ UNRESERVED: str
 @overload
 def uriencode(
     uristring: str,
-    safe: str | bytes = ...,
-    encoding: str = ...,
-    errors: str = ...,
+    safe: str | bytes = "",
+    encoding: str = "utf-8",
+    errors: str = "strict",
 ) -> bytes: ...
 @overload
 def uriencode(
     uristring: bytes,
-    safe: str | bytes = ...,
-    encoding: str | None = ...,
-    errors: str = ...,
+    safe: str | bytes = "",
+    encoding: str | None = "utf-8",
+    errors: str = "strict",
 ) -> bytes: ...
 @overload
 def uridecode(
     uristring: str | bytes,
-    encoding: str = ...,
-    errors: str = ...,
+    encoding: str = "utf-8",
+    errors: str = "strict",
 ) -> str: ...
 @overload
 def uridecode(
     uristring: str | bytes,
     encoding: None,
-    errors: str = ...,
+    errors: str = "strict",
 ) -> bytes: ...
 
 class DefragResult(NamedTuple, Generic[AnyStr]):
@@ -62,38 +62,38 @@ class DefragResult(NamedTuple, Generic[AnyStr]):
     @overload
     def getfragment(
         self,
-        default: None = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        default: None = None,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str | None: ...
     @overload
     def getfragment(
         self,
         default: str,
-        encoding: str = ...,
-        errors: str = ...,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str: ...
     @overload
     def getfragment(
         self,
-        default: None = ...,
+        default: None = None,
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getfragment(
         self,
         default: None,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getfragment(
         self,
         default: bytes,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes: ...
 
 class SplitResult(NamedTuple, Generic[AnyStr]):
@@ -110,15 +110,15 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     def port(self) -> AnyStr | None: ...
     def geturi(self) -> AnyStr: ...
     @overload
-    def getscheme(self, default: None = ...) -> str | None: ...
+    def getscheme(self, default: None = None) -> str | None: ...
     @overload
     def getscheme(self, default: str) -> str: ...
     @overload
     def getauthority(
         self,
-        default: tuple[Any, Any, Any] | list[Any] | None = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        default: tuple[Any, Any, Any] | list[Any] | None = None,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> tuple[
         str | None,
         str | ipaddress.IPv4Address | ipaddress.IPv6Address | None,
@@ -127,10 +127,10 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     @overload
     def getauthority(
         self,
-        default: tuple[Any, Any, Any] | list[Any] | None = ...,
+        default: tuple[Any, Any, Any] | list[Any] | None = None,
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> tuple[
         bytes | None,
         str | ipaddress.IPv4Address | ipaddress.IPv6Address | None,
@@ -141,7 +141,7 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
         self,
         default: tuple[Any, Any, Any] | list[Any] | None,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> tuple[
         bytes | None,
         str | ipaddress.IPv4Address | ipaddress.IPv6Address | None,
@@ -150,174 +150,174 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     @overload
     def getuserinfo(
         self,
-        default: None = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        default: None = None,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str | None: ...
     @overload
     def getuserinfo(
         self,
         default: str,
-        encoding: str = ...,
-        errors: str = ...,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str: ...
     @overload
     def getuserinfo(
         self,
-        default: None = ...,
+        default: None = None,
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getuserinfo(
         self,
         default: None,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getuserinfo(
         self,
         default: bytes,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes: ...
     @overload
     def gethost(
         self,
-        default: None = ...,
-        errors: str = ...,
+        default: None = None,
+        errors: str = "strict",
     ) -> str | ipaddress.IPv4Address | ipaddress.IPv6Address | None: ...
     @overload
     def gethost(
         self,
         default: str | ipaddress.IPv4Address | ipaddress.IPv6Address,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> str | ipaddress.IPv4Address | ipaddress.IPv6Address: ...
     @overload
-    def getport(self, default: None = ...) -> int | None: ...
+    def getport(self, default: None = None) -> int | None: ...
     @overload
     def getport(self, default: int) -> int: ...
     @overload
-    def getpath(self, encoding: str = ..., errors: str = ...) -> str: ...
+    def getpath(self, encoding: str = "utf-8", errors: str = "strict") -> str: ...
     @overload
-    def getpath(self, encoding: None, errors: str = ...) -> bytes: ...
+    def getpath(self, encoding: None, errors: str = "strict") -> bytes: ...
     @overload
     def getquery(
         self,
-        default: None = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        default: None = None,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str | None: ...
     @overload
     def getquery(
         self,
         default: str,
-        encoding: str = ...,
-        errors: str = ...,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str: ...
     @overload
     def getquery(
         self,
-        default: None = ...,
+        default: None = None,
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getquery(
         self,
         default: None,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getquery(
         self,
         default: bytes,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes: ...
     @overload
     def getquerydict(
         self,
-        sep: str | bytes = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        sep: str | bytes = "&",
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> dict[str, list[str | None]]: ...
     @overload
     def getquerydict(
         self,
-        sep: str | bytes = ...,
+        sep: str | bytes = "&",
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> dict[bytes, list[bytes | None]]: ...
     @overload
     def getquerydict(
         self,
         sep: str | bytes,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> dict[bytes, list[bytes | None]]: ...
     @overload
     def getquerylist(
         self,
-        sep: str | bytes = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        sep: str | bytes = "&",
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> list[tuple[str, str | None]]: ...
     @overload
     def getquerylist(
         self,
-        sep: str | bytes = ...,
+        sep: str | bytes = "&",
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> list[tuple[bytes, bytes | None]]: ...
     @overload
     def getquerylist(
         self,
         sep: str | bytes,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> list[tuple[bytes, bytes | None]]: ...
     @overload
     def getfragment(
         self,
-        default: None = ...,
-        encoding: str = ...,
-        errors: str = ...,
+        default: None = None,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str | None: ...
     @overload
     def getfragment(
         self,
         default: str,
-        encoding: str = ...,
-        errors: str = ...,
+        encoding: str = "utf-8",
+        errors: str = "strict",
     ) -> str: ...
     @overload
     def getfragment(
         self,
-        default: None = ...,
+        default: None = None,
         *,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getfragment(
         self,
         default: None,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes | None: ...
     @overload
     def getfragment(
         self,
         default: bytes,
         encoding: None,
-        errors: str = ...,
+        errors: str = "strict",
     ) -> bytes: ...
     def isuri(self) -> bool: ...
     def isabsuri(self) -> bool: ...
@@ -325,17 +325,17 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     def isabspath(self) -> bool: ...
     def isrelpath(self) -> bool: ...
     def issamedoc(self) -> bool: ...
-    def transform(self, ref: AnyStr, strict: bool = ...) -> SplitResult[AnyStr]: ...
+    def transform(self, ref: AnyStr, strict: bool = False) -> SplitResult[AnyStr]: ...
 
 def uridefrag(uristring: AnyStr) -> DefragResult[AnyStr]: ...
 def urisplit(uristring: AnyStr) -> SplitResult[AnyStr]: ...
 def uriunsplit(parts: Iterable[AnyStr | None]) -> AnyStr: ...
 @overload
-def urijoin(base: str, ref: str | bytes, strict: bool = ...) -> str: ...
+def urijoin(base: str, ref: str | bytes, strict: bool = False) -> str: ...
 @overload
-def urijoin(base: bytes, ref: str, strict: bool = ...) -> str: ...
+def urijoin(base: bytes, ref: str, strict: bool = False) -> str: ...
 @overload
-def urijoin(base: bytes, ref: bytes, strict: bool = ...) -> bytes: ...
+def urijoin(base: bytes, ref: bytes, strict: bool = False) -> bytes: ...
 def isuri(uristring: str | bytes) -> bool: ...
 def isabsuri(uristring: str | bytes) -> bool: ...
 def isnetpath(uristring: str | bytes) -> bool: ...
@@ -353,17 +353,17 @@ _QueryType: TypeAlias = (
 )
 
 def uricompose(
-    scheme: str | bytes | None = ...,
+    scheme: str | bytes | None = None,
     authority: str
     | bytes
     | Sequence[str | bytes | ipaddress.IPv4Address | ipaddress.IPv6Address | int | None]
-    | None = ...,
-    path: str | bytes = ...,
-    query: _QueryType | None = ...,
-    fragment: str | bytes | None = ...,
-    userinfo: str | bytes | None = ...,
-    host: str | bytes | ipaddress.IPv4Address | ipaddress.IPv6Address | None = ...,
-    port: int | str | bytes | None = ...,
-    querysep: str = ...,
-    encoding: str = ...,
+    | None = None,
+    path: str | bytes = "",
+    query: _QueryType | None = None,
+    fragment: str | bytes | None = None,
+    userinfo: str | bytes | None = None,
+    host: str | bytes | ipaddress.IPv4Address | ipaddress.IPv6Address | None = None,
+    port: int | str | bytes | None = None,
+    querysep: str = "&",
+    encoding: str = "utf-8",
 ) -> str: ...
