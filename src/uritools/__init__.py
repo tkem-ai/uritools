@@ -780,6 +780,10 @@ def _querylist(items, sep, encoding):
         raise TypeError("Invalid separator type")
     elif len(sep) != 1:
         raise ValueError("Invalid separator length")
+    # Only reserved characters that RFC 3986 allows in a query can be
+    # escaped in names and values, and "=" already ends a name.
+    elif sep not in _SAFE_QUERY_NAME:
+        raise ValueError("Invalid separator character")
     terms = []
     append = terms.append
     safe = _SAFE_QUERY.replace(sep, "")
