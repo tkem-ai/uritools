@@ -17,6 +17,10 @@ class JoinTest(unittest.TestCase):
             expected.encode(), urijoin(base.encode(), ref.encode(), strict)
         )
 
+    def check_error(self, exception, message, func, *args):
+        with self.assertRaisesRegex(exception, message, msg="%r%r" % (func, args)):
+            func(*args)
+
     def test_rfc3986_normal(self):
         """urijoin test cases from RFC 3986 5.4.1. Normal Examples"""
         self.check(self.RFC3986_BASE, "g:h", "g:h")
@@ -109,8 +113,6 @@ class JoinTest(unittest.TestCase):
     def test_type_errors(self):
         for value in (None, True, 42, 3.14, ["foo"], bytearray(b"foo")):
             for base in ("http://a/", b"http://a/"):
-                with self.assertRaises(TypeError, msg="ref=%r" % value):
-                    urijoin(base, value)  # type: ignore
+                self.check_error(TypeError, "", urijoin, base, value)
             for ref in ("b", b"b"):
-                with self.assertRaises(TypeError, msg="base=%r" % value):
-                    urijoin(value, ref)  # type: ignore
+                self.check_error(TypeError, "", urijoin, value, ref)

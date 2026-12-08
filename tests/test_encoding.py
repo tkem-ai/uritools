@@ -11,6 +11,10 @@ class EncodingTest(unittest.TestCase):
         self.assertEqual(uriencode(decoded.encode(encoding), safe, encoding), encoded)
         self.assertEqual(uridecode(encoded.decode("ascii"), encoding), decoded)
 
+    def check_error(self, exception, message, func, *args):
+        with self.assertRaisesRegex(exception, message, msg="%r%r" % (func, args)):
+            func(*args)
+
     def test_encoding(self):
         cases = [
             ("", b""),
@@ -68,25 +72,19 @@ class EncodingTest(unittest.TestCase):
             (UnicodeError, b"%FF", "utf-8"),
         ]
         for exception, string, encoding in cases:
-            self.assertRaises(exception, uridecode, string, encoding)
+            self.check_error(exception, "", uridecode, string, encoding)
 
     def test_encode_errors(self):
         cases = [
             (UnicodeError, "\xff", b"", "ascii"),
         ]
         for exception, string, safe, encoding in cases:
-            self.assertRaises(exception, uriencode, string, safe, encoding)
+            self.check_error(exception, "", uriencode, string, safe, encoding)
 
     def test_decode_type_errors(self):
         for uristring in (None, True, 42, 3.14, ["foo"], bytearray(b"foo")):
-            with self.assertRaisesRegex(
-                TypeError, "Invalid URI string type", msg="uristring=%r" % uristring
-            ):
-                uridecode(uristring)  # type: ignore
+            self.check_error(TypeError, "Invalid URI string type", uridecode, uristring)
 
     def test_encode_type_errors(self):
         for uristring in (None, True, 42, 3.14, ["foo"], bytearray(b"foo")):
-            with self.assertRaisesRegex(
-                TypeError, "Invalid URI string type", msg="uristring=%r" % uristring
-            ):
-                uriencode(uristring)  # type: ignore
+            self.check_error(TypeError, "Invalid URI string type", uriencode, uristring)
