@@ -116,7 +116,7 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     @overload
     def getauthority(
         self,
-        default: tuple[Any, Any, Any] | None = ...,
+        default: tuple[Any, Any, Any] | list[Any] | None = ...,
         encoding: str = ...,
         errors: str = ...,
     ) -> tuple[
@@ -127,7 +127,7 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     @overload
     def getauthority(
         self,
-        default: tuple[Any, Any, Any] | None = ...,
+        default: tuple[Any, Any, Any] | list[Any] | None = ...,
         *,
         encoding: None,
         errors: str = ...,
@@ -139,7 +139,7 @@ class SplitResult(NamedTuple, Generic[AnyStr]):
     @overload
     def getauthority(
         self,
-        default: tuple[Any, Any, Any] | None,
+        default: tuple[Any, Any, Any] | list[Any] | None,
         encoding: None,
         errors: str = ...,
     ) -> tuple[

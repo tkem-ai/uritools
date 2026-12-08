@@ -314,6 +314,12 @@ class SplitTest(unittest.TestCase):
         for uri, default, authority in cases:
             self.assertEqual(urisplit(uri).getauthority(default), authority)
             self.assertEqual(urisplit(uri.encode()).getauthority(default), authority)
+        # a list is accepted as default, too
+        for parts in (urisplit("urn:"), urisplit(b"urn:")):
+            self.assertEqual(
+                parts.getauthority(["nobody", "localhost", 42]),
+                ("nobody", "localhost", 42),
+            )
         for uri in ["http://[::1/", "http://::1]/"]:
             for parts in (urisplit(uri), urisplit(uri.encode())):
                 self.check_error(ValueError, "mismatched brackets", parts.getauthority)
