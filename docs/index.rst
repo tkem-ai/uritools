@@ -119,7 +119,8 @@ URI Composition
    `name=value` pairs separated by `querysep`.  `querysep` must be one
    of ``!$&'()*+,;:@/?``, the reserved characters that
    :rfc:`3986#section-3.4` allows in a query, except ``=``.  Any other
-   string raises :class:`ValueError`.
+   string raises :class:`ValueError`, as does an empty name without a
+   value.
 
    The returned URI reference is of type :class:`str`.
 
